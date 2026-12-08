@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EcoCollect test</title>
+<style>
+body { margin: 0; padding: 20px; font: 17px sans-serif; color: #1c1c1c; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+button { width: 100%; border: 0; border-radius: 8px; padding: 20px; margin-top: 16px;
+         font-size: 20px; font-weight: bold; background: #ffc828; color: #1c1c1c; }
+button:disabled { background: #e8e8e8; }
+input { display: none; }
+img { width: 100%; margin-top: 14px; display: block; }
+.card { margin-top: 20px; }
+.verdict { font-size: 36px; font-weight: bold; }
+.row { display: flex; margin-top: 20px; }
+.stat { flex: 1; }
+.stat b { font-size: 24px; margin-right: 6px; }
+.stat i { font-style: normal; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #ddd; }
+</style></head><body>
+<h1>EcoCollect classifier test</h1>
+<div class="sub">Photograph an item the way it would sit in the chute.</div>
+
+<label for="pick"><button id="go" onclick="document.getElementById('pick').click()">
+  Take a photo</button></label>
+<input id="pick" type="file" accept="image/*" capture="environment">
+
+<div id="out"></div>
+
+<div class="row">
+  <div class="stat"><b id="t-rec">0</b><i>recycling</i></div>
+  <div class="stat"><b id="t-land">0</b><i>landfill</i></div>
+  <div class="stat"><b id="t-uns">0</b><i>unsure</i></div>
+</div>
+<ul id="hist"></ul>
+
+<script>
+const out = document.getElementById('out');
+const go  = document.getElementById('go');
+
+document.getElementById('pick').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const preview = URL.createObjectURL(file);
+  out.innerHTML = '<div class="card"><div class="verdict">Working...</div>'
+                + '<img src="' + preview + '"></div>';
+  go.disabled = true; go.textContent = 'Sending...';
+  try {
+    const res  = await fetch('/classify', { method:'POST', body:file });
+    const data = await res.json();
+    if (data.error) { render_error(data.error, preview); }
+    else { render(data, preview); }
+  } catch (err) {
+    render_error('could not reach the Pi: ' + err.message, preview);
+  }
+  go.disabled = false; go.textContent = 'Take another photo';
+  e.target.value = '';
+});
+
+function render(d, preview) {
+  const col = d.would_go === 'recycling' ? '#145ca8'
+            : d.would_go === 'landfill'  ? '#464a4e' : '#696969';
+  const pct = Math.round(d.confidence * 100);
+  out.innerHTML =
+    '<div class="card">'
+    + '<div class="verdict" style="color:' + col + '">'
+      + esc(d.would_go[0].toUpperCase() + d.would_go.slice(1)) + '</div>'
+    + '<div class="label">' + esc(d.label) + '</div>'
+    + '<div class="meta">' + pct + '% confident, ' + d.seconds + 's'
+      + (d.reason ? ', ' + esc(d.reason) : '') + '</div>'
+    + '<img src="' + preview + '">'
+    + '</div>';
+  if (d.tally) {
+    document.getElementById('t-rec').textContent  = d.tally.recycling || 0;
+    document.getElementById('t-land').textContent = d.tally.landfill  || 0;
+    document.getElementById('t-uns').textContent  = d.tally.unsure    || 0;
+  }
+  refresh();
+}
+
+function render_error(msg, preview) {
+  out.innerHTML = '<div class="card"><div class="verdict" style="color:#464a4e">'
+    + 'Failed</div><div class="label">' + esc(msg) + '</div>'
+    + '<img src="' + preview + '"></div>';
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+async function refresh() {
+  try {
+    const r = await fetch('/api/history');
+    const d = await r.json();
+    document.getElementById('hist').innerHTML = d.history.slice().reverse()
+      .map(h => '<li><span>' + esc(h.label) + '</span><span>'
+              + h.went + '</span></li>').join('');
+  } catch (e) {}
+}
+refresh();
+</script>
+</body></html>

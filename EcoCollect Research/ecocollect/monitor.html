@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAND monitor</title>
+<style>
+body { background: #fff; color: #1c1c1c; font: 16px sans-serif; padding: 20px; }
+td { padding: 6px 24px 6px 0; }
+td + td { font-size: 22px; }
+img { width: 100%; max-width: 640px; margin-top: 16px; }
+a { color: #145ca8; }
+</style>
+</head>
+<body>
+<h2>BRAND: <span id="state"></span></h2>
+<table>
+<tr><td>Sorted this session</td><td id="session"></td></tr>
+<tr><td>Lifetime sorted</td><td id="items"></td></tr>
+<tr><td>Recycled</td><td id="recycled"></td></tr>
+<tr><td>Landfill</td><td id="landfill"></td></tr>
+<tr><td>Training images</td><td id="dataset"></td></tr>
+<tr><td>Uptime</td><td id="uptime"></td></tr>
+</table>
+<img id="frame" src="/frame.jpg">
+<p><a href="/events.csv">download sort log</a></p>
+<script>
+async function refresh() {
+  const r = await fetch('/api/status');
+  const data = await r.json();
+  for (const name in data) {
+    document.getElementById(name).textContent = data[name];
+  }
+  document.getElementById('frame').src = '/frame.jpg?t=' + Date.now();
+}
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>
