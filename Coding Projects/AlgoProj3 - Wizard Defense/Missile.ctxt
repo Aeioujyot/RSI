@@ -1,0 +1,17 @@
+#BlueJ class context
+#Sun Nov 08 10:43:26 CST 2026
+comment0.target=Missile
+comment1.params=r w damage_ freezeTime_
+comment1.target=Missile(Goblin, Wizard, double, double)
+comment10.target=void update()
+comment11.params=g2d
+comment11.target=void draw(java.awt.Graphics2D)
+comment2.target=double getX()
+comment3.target=double getY()
+comment4.target=double getDamage()
+comment5.target=double getSpeed()
+comment6.target=double getFreezeTime()
+comment7.target=double getRadius()
+comment8.target=Goblin getTarget()
+comment9.target=boolean getAliveStatue()
+numComments=12

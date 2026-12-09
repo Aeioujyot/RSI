@@ -1,0 +1,15 @@
+#BlueJ class context
+comment0.target=Door
+comment1.params=name_\ size_
+comment1.target=Door(java.lang.String,\ int)
+comment2.params=
+comment2.target=java.lang.String\ getName()
+comment3.params=
+comment3.target=boolean\ getLocked()
+comment4.params=
+comment4.target=void\ unlock()
+comment5.params=g2d\ x\ y
+comment5.target=void\ draw(java.awt.Graphics2D,\ int,\ int)
+comment6.params=
+comment6.target=java.lang.String\ toString()
+numComments=7

@@ -1,0 +1,11 @@
+#BlueJ class context
+comment0.target=Key
+comment1.params=name_\ size_
+comment1.target=Key(java.lang.String,\ int)
+comment2.params=
+comment2.target=java.lang.String\ getName()
+comment3.params=g2d\ x\ y
+comment3.target=void\ draw(java.awt.Graphics2D,\ int,\ int)
+comment4.params=
+comment4.target=java.lang.String\ toString()
+numComments=5

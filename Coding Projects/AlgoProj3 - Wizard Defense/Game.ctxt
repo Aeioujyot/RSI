@@ -1,0 +1,21 @@
+#BlueJ class context
+#Sun Nov 08 10:43:26 CST 2026
+comment0.target=Game
+comment1.target=Game()
+comment10.target=void update()
+comment11.target=void CheckForLoseOrWin()
+comment12.target=boolean CheckForLevelChange()
+comment13.target=boolean checkForLose()
+comment14.params=g2d
+comment14.target=void draw(java.awt.Graphics2D)
+comment2.target=void startup()
+comment3.target=int getLevel()
+comment4.target=java.util.ArrayList getGoblins()
+comment5.target=Wizard getWizard()
+comment6.target=java.lang.String getPhase()
+comment7.params=p
+comment7.target=void setPhase(java.lang.String)
+comment8.params=currentLevel
+comment8.target=void makeTheGoblins(int)
+comment9.target=void reset()
+numComments=15

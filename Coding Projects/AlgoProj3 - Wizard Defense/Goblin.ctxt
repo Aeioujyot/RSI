@@ -1,0 +1,29 @@
+#BlueJ class context
+#Sun Nov 08 10:43:26 CST 2026
+comment0.target=Goblin
+comment1.params=stats wizard_ currentDistance_
+comment1.target=Goblin(GoblinStats, Wizard, int)
+comment10.target=int getCoinValue()
+comment11.target=int getShieldCount()
+comment12.params=damage
+comment12.target=void reduceHealth(double)
+comment13.params=goblins
+comment13.target=void update(java.util.ArrayList)
+comment14.params=g2d
+comment14.target=void draw(java.awt.Graphics2D)
+comment15.params=w
+comment15.target=double getDist(Wizard)
+comment16.params=wizard stats dist
+comment16.target=double[] getInitialXY(Wizard, GoblinStats, int)
+comment17.params=wizard missile
+comment17.target=void applyFreezeTime(Wizard, Missile)
+comment18.target=java.lang.String toString()
+comment2.target=double getX()
+comment3.target=double getY()
+comment4.target=double getHealth()
+comment5.target=double getSpeed()
+comment6.target=double getRadius()
+comment7.target=java.lang.String getType()
+comment8.target=double getDistance()
+comment9.target=double getDamage()
+numComments=19

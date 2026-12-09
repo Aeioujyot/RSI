@@ -1,0 +1,32 @@
+#BlueJ class context
+#Sun Nov 08 10:43:26 CST 2026
+comment0.target=Wizard
+comment1.params=x_ y_ goblins_
+comment1.target=Wizard(int, int, java.util.ArrayList)
+comment10.target=double getFreezeTime()
+comment11.target=double getCooldown()
+comment12.target=int getCoins()
+comment13.target=int[] getCosts()
+comment14.target=java.lang.String[] getUpgradeNames()
+comment15.target=double[] getUpgradeValues()
+comment16.params=damage
+comment16.target=void reduceHealth(double)
+comment17.params=value
+comment17.target=void addCoins(int)
+comment18.target=void checkMissileOrbGoblinCollision()
+comment19.target=void update()
+comment2.target=double getX()
+comment20.target=void upgrade()
+comment21.params=g2d
+comment21.target=void draw(java.awt.Graphics2D)
+comment22.target=void purchaseOrb()
+comment23.params=array target
+comment23.target=int findIndex(java.lang.String[], java.lang.String)
+comment3.target=double getY()
+comment4.target=double getHealth()
+comment5.target=double getMaxHealth()
+comment6.target=double getRadius()
+comment7.target=double getMissileDamage()
+comment8.target=java.util.ArrayList getOrbs()
+comment9.target=java.util.ArrayList getMissiles()
+numComments=24

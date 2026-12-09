@@ -1,0 +1,6 @@
+#BlueJ class context
+#Sun Nov 08 10:43:26 CST 2026
+comment0.target=Fast
+comment1.params=stats wizard dist
+comment1.target=Fast(GoblinStats, Wizard, int)
+numComments=2

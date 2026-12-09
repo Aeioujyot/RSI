@@ -1,0 +1,9 @@
+#BlueJ class context
+#Sun Nov 08 10:43:26 CST 2026
+comment0.target=Splitter
+comment1.params=stats wizard parent
+comment1.target=Splitter(GoblinStats, Wizard, Splitter)
+comment2.params=stats wizard dist
+comment2.target=Splitter(GoblinStats, Wizard, int)
+comment3.target=int getLevel()
+numComments=4

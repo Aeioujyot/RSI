@@ -1,0 +1,27 @@
+#BlueJ class context
+#Mon Dec 07 22:28:10 CST 2026
+comment0.target=Game
+comment1.params=g2d_ startLevel
+comment1.target=Game(java.awt.Graphics2D, int)
+comment10.target=void resetFoundGoal()
+comment11.target=void incrementLevel()
+comment12.target=void update()
+comment13.params=map row column
+comment13.target=Square getSquareWithDoor(Square[][], int, int)
+comment14.params=g2d
+comment14.target=void draw(java.awt.Graphics2D)
+comment15.params=g2d
+comment15.target=void drawMap(java.awt.Graphics2D)
+comment16.params=g2d
+comment16.target=void drawInfo(java.awt.Graphics2D)
+comment17.params=map
+comment17.target=Square[][] clone(Square[][])
+comment2.target=int[] startLevel()
+comment3.target=Wizard getWizard()
+comment4.target=int getLevel()
+comment5.target=int getTickCount()
+comment6.target=int getTotalTickCount()
+comment7.target=java.lang.String[][] getGrid()
+comment8.target=int getSquareSize()
+comment9.target=boolean getFoundGoal()
+numComments=18

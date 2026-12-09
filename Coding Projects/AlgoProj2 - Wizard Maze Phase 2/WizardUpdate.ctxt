@@ -1,0 +1,7 @@
+#BlueJ class context
+#Thu Oct 15 21:43:50 CDT 2026
+comment0.target=WizardUpdate
+comment1.target=void resetAndStartLevel()
+comment2.params=map algor goal
+comment2.target=java.lang.String update(Square[][], Wizard, Square)
+numComments=3

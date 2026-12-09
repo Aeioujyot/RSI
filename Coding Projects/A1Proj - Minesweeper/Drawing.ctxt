@@ -1,0 +1,6 @@
+#BlueJ class context
+#Wed Sep 23 17:35:11 CDT 2026
+comment0.target=Drawing
+comment1.params=g2d
+comment1.target=void drawPerFrame(java.awt.Graphics2D)
+numComments=2

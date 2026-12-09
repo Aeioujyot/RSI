@@ -1,0 +1,13 @@
+#BlueJ class context
+#Sun Nov 08 10:43:26 CST 2026
+comment0.target=Archer
+comment1.params=stats wizard dist
+comment1.target=Archer(GoblinStats, Wizard, int)
+comment2.target=double getFiringRange()
+comment3.params=goblins
+comment3.target=void update(java.util.ArrayList)
+comment4.params=wizard
+comment4.target=void checkArrowWizardCollision(Wizard)
+comment5.params=g2d
+comment5.target=void draw(java.awt.Graphics2D)
+numComments=6

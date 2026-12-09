@@ -1,0 +1,16 @@
+#BlueJ class context
+#Mon Dec 07 22:28:07 CST 2026
+comment0.target=WizardUpdate
+comment1.target=void resetAndStartLevel()
+comment2.params=map wizard goal keySquares doorSquares
+comment2.target=java.lang.String update2(Square[][], Wizard, Square, java.util.ArrayList, java.util.ArrayList)
+comment2.text=\ update()\n @param\: Square[][] - the full 2D array of Squares\n @param\: Wizard - the wizard that is moving around the map\n @param\: Square - the goal square\n @param\: ArrayList<Square> - the updated list of Squares with keys on them.  This is updated before each call\n @param\: ArrayList<Square> - the updated list of Squares with doors on them. This is updated before each call\n
+comment3.params=map wizard goal keySquares doorSquares
+comment3.target=java.lang.String update(Square[][], Wizard, Square, java.util.ArrayList, java.util.ArrayList)
+comment4.params=map wizard goal keySquares doorSquares
+comment4.target=java.util.ArrayList getPathNew(Square[][], Wizard, Square, java.util.ArrayList, java.util.ArrayList)
+comment5.params=state from action
+comment5.target=void addState(java.lang.String, int, java.lang.String)
+comment6.params=map start end
+comment6.target=java.util.ArrayList getPath(Square[][], Square, Square)
+numComments=7

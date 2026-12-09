@@ -1,0 +1,10 @@
+#BlueJ class context
+#Sun Nov 08 10:43:26 CST 2026
+comment0.target=Spawner
+comment1.params=stats wizard dist
+comment1.target=Spawner(GoblinStats, Wizard, int)
+comment2.target=double getSpawnRange()
+comment3.target=int getSpawnDelay()
+comment4.params=goblins
+comment4.target=void update(java.util.ArrayList)
+numComments=5

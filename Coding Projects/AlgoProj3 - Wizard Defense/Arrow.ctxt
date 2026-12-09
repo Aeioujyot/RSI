@@ -1,0 +1,15 @@
+#BlueJ class context
+#Sun Nov 08 10:43:26 CST 2026
+comment0.target=Arrow
+comment1.params=g w
+comment1.target=Arrow(Goblin, Wizard)
+comment2.target=double getX()
+comment3.target=double getY()
+comment4.target=double getDamage()
+comment5.target=double getRadius()
+comment6.target=Wizard getTarget()
+comment7.target=boolean getAliveStatue()
+comment8.target=void update()
+comment9.params=g2d
+comment9.target=void draw(java.awt.Graphics2D)
+numComments=10

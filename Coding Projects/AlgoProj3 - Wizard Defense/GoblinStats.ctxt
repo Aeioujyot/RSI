@@ -1,0 +1,5 @@
+#BlueJ class context
+comment0.target=GoblinStats
+comment1.params=type_\ health_\ speed_\ radius_\ damage_\ freezeResistance_\ knockbackResistance_\ coinsPer_\ minDistance_\ maxDistance_
+comment1.target=GoblinStats(java.lang.String,\ double,\ double,\ int,\ int,\ int,\ int,\ int,\ int,\ int)
+numComments=2

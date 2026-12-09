@@ -1,0 +1,12 @@
+#BlueJ class context
+#Mon Dec 07 22:28:10 CST 2026
+comment0.target=AlgorEscapes2
+comment1.params=args
+comment1.target=void main(java.lang.String[])
+comment2.params=g2d
+comment2.target=void drawPerFrame(java.awt.Graphics2D)
+comment3.params=g2d
+comment3.target=void drawSummary(java.awt.Graphics2D)
+comment4.params=g2d
+comment4.target=void drawTitleAndGetLevel(java.awt.Graphics)
+numComments=5

@@ -1,0 +1,19 @@
+#BlueJ class context
+comment0.target=DataFiles
+comment1.params=
+comment1.target=void\ loadImages()
+comment2.params=key
+comment2.target=java.awt.Image\ getImage(java.lang.String)
+comment3.params=
+comment3.target=DataFiles()
+comment4.params=level
+comment4.target=int[]\ getGoblinsPerLevel(int)
+comment5.params=
+comment5.target=java.lang.String[]\ getGoblinTypes()
+comment6.params=
+comment6.target=int\ getNumberOfLevels()
+comment7.params=type
+comment7.target=GoblinStats\ getGoblinStats(java.lang.String)
+comment8.params=
+comment8.target=java.util.Map\ getGoblinStatsMap()
+numComments=9
