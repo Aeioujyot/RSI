@@ -1,0 +1,111 @@
+SINAI_FINAL_MATRIX.CSV — COLUMN REFERENCE
+7,675,801 rows, one per encounter. This reference describes 35 columns.
+
+Response type key:
+  ID          unique identifier, not a feature
+  int (0/1)   binary flag
+  int         integer count
+  float       continuous number
+  ordinal     integer-coded categories in increasing order
+  category    unordered text categories
+  binary derived  0/1, derived from survey responses
+
+======================================================================
+IDENTIFIERS
+======================================================================
+EncounterKey                  ID          one row per encounter, no duplicates
+PatientDurableKey             ID          links encounters to the same patient
+
+======================================================================
+ENCOUNTER / ADMINISTRATIVE
+======================================================================
+Type                           category    encounter type (e.g. Office Visit, Follow-Up), 0 missing
+AdmissionType                  category    admission type, 1,086 missing
+IsEdVisit                      int (0/1)   0 missing
+IsHospitalAdmission            int (0/1)   0 missing
+IsHospitalOutpatientVisit      int (0/1)   0 missing
+IsInpatientAdmission           int (0/1)   0 missing
+IsObservation                  int (0/1)   0 missing
+IsOutpatientFaceToFaceVisit    int (0/1)   0 missing
+
+======================================================================
+DIAGNOSIS
+======================================================================
+GroupCode                      category    ICD group code of primary diagnosis, 1,579,350 missing
+                                            (encounters with no coded diagnosis, PrimaryDiagnosisKey = -1)
+DiagnosisValue                 category    specific ICD code, same missingness as GroupCode
+
+======================================================================
+ENGINEERED / ENCOUNTER-HISTORY FEATURES
+======================================================================
+EncounterLength                float       hours between admission and discharge; non-positive
+                                            durations set to missing. 6,658,585 missing (visits with
+                                            no admission/discharge timestamp, by design)
+IsProviderDescrepency          int (0/1)   1 if attending and discharging provider differ (both present),
+                                            0 otherwise. 0 missing
+PatientEncounterNumber         int         chronological position of this encounter for the patient
+                                            (1st visit = 1, 2nd = 2, ...). 0 missing
+EncounterRatio                 float       PatientEncounterNumber / patient's total encounter count.
+                                            0 missing. NOTE: uses future encounter count, do not use
+                                            as a predictive feature (leakage)
+DaysSincePreviousDischarge     float       days between this admission and the patient's previous
+                                            discharge. Only defined for PatientEncounterNumber >= 2.
+                                            6,824,523 missing (includes all first encounters)
+IsReasonSame                   int (0/1)   1 if this encounter's diagnosis group matches the patient's
+                                            previous encounter, 0 if different, missing if either group
+                                            is uncoded. Only defined for PatientEncounterNumber >= 2.
+                                            2,497,265 missing
+
+======================================================================
+SOCIAL DETERMINANTS (SDOH) — all encounter-level, missing = not asked at this encounter
+======================================================================
+MaritalStatus                  category    Married / Widowed / Divorced-Separated / Never married /
+                                            Living with partner. Declined/unable dropped as missing.
+                                            7,632,205 missing
+
+Depression                     binary derived   1 if PHQ-2 >= 3 OR Edinburgh >= 13, 0 if answered and
+                                            neither met, missing if neither questionnaire was given.
+                                            7,664,562 missing
+
+Transport_Medical               int (0/1)  lack of transport blocked medical appointments/medications.
+                                            7,614,687 missing
+Transport_Job                   int (0/1)  lack of transport blocked work/daily living needs.
+                                            7,614,766 missing
+
+Social_Friend                   ordinal 0-4  frequency of seeing friends/relatives (0=Never,
+                                            4=More than 3x/week). 7,633,532 missing
+Social_Clubs                    int (0/1)  belongs to any club/organization. 7,632,962 missing
+
+Stress                          ordinal 0-3  0=Not at all, 1=Only a little, 2=To some extent,
+                                            3=Rather/Very much (combined). 7,625,883 missing
+
+Exercise                        float       weekly exercise hours = days/week x minutes/session / 60.
+                                            Requires both sub-questions answered. 7,629,627 missing
+
+Housing_Move                    int (0/1)  moved at least once in the past 12 months. Outliers
+                                            (>=50 moves/year) and *Unknown removed before encoding.
+                                            7,635,764 missing
+Housing_Homeless                int (0/1)  homeless or in a shelter in the past 12 months.
+                                            7,631,546 missing
+Housing_Payment                 category    Not hard / Somewhat hard / Hard / Declined-Unable
+                                            (non-response kept as its own category here, not dropped,
+                                            to preserve exactly 4 levels). 7,626,751 missing
+
+Abuse                            binary derived  1 if the patient answered Yes to any of the 4 IPV
+                                            questions (fear, emotional, physical, sexual), 0 if all
+                                            answered were No, missing if none were answered.
+                                            7,638,326 missing
+
+Alcohol_Frequency               ordinal 0-4  0=Never ... 4=4+ times/week (AUDIT-C Q1).
+                                            7,627,627 missing
+Alcohol_Quantity                 ordinal 0-2  0 drinks / 1-2 drinks / 3+ drinks on a typical drinking
+                                            day (AUDIT-C Q2, collapsed). 7,628,456 missing
+
+======================================================================
+LABELS
+======================================================================
+is30DayReadmit                  int (0/1)  hospital admission within 30 days after this encounter's
+                                            discharge. 6,627,001 missing (no discharge timestamp to
+                                            measure from; right-censored near end of data window)
+is60DayReadmit                  int (0/1)  same, 60-day window. 6,627,001 missing
+is90DayReadmit                  int (0/1)  same, 90-day window. 6,627,001 missing

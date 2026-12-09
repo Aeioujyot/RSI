@@ -15,6 +15,9 @@ build/
 # Swift Package Manager
 .build/
 
+# Java / BlueJ
+*.class
+
 # LaTeX build artifacts
 *.aux
 *.log
@@ -23,3 +26,7 @@ build/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+
+# Hospital dataset — not cleared for public distribution
+Sinai SCHOLAR Research @ DePaul University/data/*
+!Sinai SCHOLAR Research @ DePaul University/data/README.md
